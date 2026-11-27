@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from 'react';
 import { ArrowRight, Banknote, Building2, Github, Smartphone, Wallet } from 'lucide-react';
 import { projects, type ProjectId } from '../data/profile';
 import { PoshanDiagram } from '../diagrams';
-import { DashboardMockup, PhoneMockups } from './Mockups';
+import { PortalScreenshots } from './Mockups';
 import { Reveal, Section } from './Section';
 
 const ProjectDetail = lazy(() => import('./ProjectDetail'));
@@ -84,10 +84,7 @@ export function Projects() {
               <div className="rounded-xl border border-line/70 bg-ground/60 p-3">
                 <PoshanDiagram />
               </div>
-              <div className="grid gap-5 sm:grid-cols-[1.25fr_1fr]">
-                <DashboardMockup />
-                <PhoneMockups />
-              </div>
+              <PortalScreenshots />
             </div>
           </div>
         </article>
@@ -147,7 +144,7 @@ export function Projects() {
       </div>
 
       <p className="mt-6 flex items-center gap-2 text-sm text-muted">
-        <Smartphone size={15} className="text-accent" /> Mockups are original conceptual illustrations, not screenshots of the apps.
+        <Smartphone size={15} className="text-accent" /> Poshan web portal images are real screenshots with fictional sample data; mobile app visuals are conceptual illustrations.
       </p>
 
       {openId && (

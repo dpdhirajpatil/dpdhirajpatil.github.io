@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Github, X } from 'lucide-react';
 import type { Project } from '../data/profile';
 import { MigrationDiagram, PartnerPortalDiagram, PaymentFlowDiagram, PoshanDiagram } from '../diagrams';
-import { DashboardMockup, PhoneMockups } from './Mockups';
+import { PhoneMockups, PortalScreenshots } from './Mockups';
 
 const diagrams = {
   poshan: PoshanDiagram,
@@ -71,9 +71,11 @@ export default function ProjectDetail({ project, onClose }: { project: Project; 
         {project.note && <p className="mt-2 font-mono text-[11px] text-muted">{project.note}</p>}
 
         {project.id === 'poshan' && (
-          <div className="mt-6 grid gap-5 sm:grid-cols-[1.25fr_1fr]">
-            <DashboardMockup />
-            <PhoneMockups />
+          <div className="mt-6 space-y-6">
+            <PortalScreenshots />
+            <div className="mx-auto max-w-sm">
+              <PhoneMockups />
+            </div>
           </div>
         )}
 

@@ -1,7 +1,48 @@
 /**
- * Original conceptual UI illustrations for Poshan for Life.
- * They are clearly labelled and are not screenshots of the real apps.
+ * Poshan for Life visuals.
+ * PortalScreenshots: real screenshots of the Angular web portal, rendered with fictional sample data.
+ * DashboardMockup / PhoneMockups: original conceptual illustrations (mobile apps), clearly labelled.
  */
+import { useState } from 'react';
+
+const shots = [
+  { src: './screenshots/poshan-dashboard.webp', label: 'Dashboard', alt: 'Poshan for Life admin dashboard with KPI cards, body-fat trend, BMI distribution and body-composition charts' },
+  { src: './screenshots/poshan-patients.webp', label: 'Patients', alt: 'Poshan for Life patient list with search, stats cards, assigned doctor and status columns' },
+  { src: './screenshots/poshan-patient-detail.webp', label: 'Patient profile', alt: 'Poshan for Life patient profile with weight, BMI, body fat and assigned doctor' },
+];
+
+export function PortalScreenshots() {
+  const [i, setI] = useState(0);
+  const s = shots[i];
+  return (
+    <figure className="m-0">
+      <div className="overflow-hidden rounded-xl border border-line bg-ground">
+        <div className="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-line" />
+          <span className="h-2 w-2 rounded-full bg-line" />
+          <span className="h-2 w-2 rounded-full bg-line" />
+          <span className="ml-3 truncate font-mono text-[10.5px] text-muted">Poshan for Life · {s.label}</span>
+        </div>
+        <img src={s.src} alt={s.alt} width={1600} height={1000} loading="lazy" decoding="async" className="block h-auto w-full" />
+      </div>
+      <div className="mt-3 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Portal screenshots">
+        {shots.map((x, k) => (
+          <button
+            key={x.src}
+            type="button"
+            role="tab"
+            aria-selected={k === i}
+            onClick={() => setI(k)}
+            className={`rounded-full border px-3 py-1 text-xs transition-colors ${k === i ? 'border-accent bg-accent/10 text-accent' : 'border-line text-muted hover:text-ink'}`}
+          >
+            {x.label}
+          </button>
+        ))}
+      </div>
+      <Caption>Real web portal UI (Angular) · fictional sample data</Caption>
+    </figure>
+  );
+}
 
 function Caption({ children }: { children: string }) {
   return <p className="mt-2 text-center font-mono text-[10.5px] text-muted">{children}</p>;

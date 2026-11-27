@@ -106,7 +106,7 @@ Almost everything is in **`src/data/profile.ts`**:
 | Metrics, certifications, education | `highlights`, `certifications`, `education` |
 
 - **New resume:** replace `public/Dhirajkumar_Patil_Resume.pdf` (keep the file name, or update `profile.resume`).
-- **Real screenshots:** the project mockups in `Mockups.tsx` are conceptual illustrations. To show real app screenshots, put images in `public/` and replace the mockup components with `<img>` tags.
+- **Screenshots:** Poshan web-portal screenshots live in `public/screenshots/` (real UI, fictional sample data) and are listed in `PortalScreenshots` in `Mockups.tsx`. The Android/iOS visuals are conceptual; replace them with real phone screenshots the same way.
 - **Colors:** edit the tokens at the top of `src/index.css` (dark values on `:root`, light values on `[data-theme='light']`).
 
 Then run `npm run build` (or push to GitHub, and Vercel redeploys automatically).
