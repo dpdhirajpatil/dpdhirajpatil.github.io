@@ -144,7 +144,7 @@ export function Projects() {
       </div>
 
       <p className="mt-6 flex items-center gap-2 text-sm text-muted">
-        <Smartphone size={15} className="text-accent" /> Poshan web portal images are real screenshots with fictional sample data; mobile app visuals are conceptual illustrations.
+        <Smartphone size={15} className="text-accent" /> Poshan web portal and Android/iOS app images are real screenshots with fictional sample data.
       </p>
 
       {openId && (

@@ -1,7 +1,8 @@
 /**
  * Poshan for Life visuals.
  * PortalScreenshots: real screenshots of the Angular web portal, rendered with fictional sample data.
- * DashboardMockup / PhoneMockups: original conceptual illustrations (mobile apps), clearly labelled.
+ * PhoneScreenshots: real screenshots of the native Android (Compose) and iOS (SwiftUI) apps, same sample data.
+ * DashboardMockup: original conceptual illustration, clearly labelled.
  */
 import { useState } from 'react';
 
@@ -102,52 +103,66 @@ export function DashboardMockup() {
   );
 }
 
-function Phone({ platform }: { platform: 'android' | 'ios' }) {
-  const ring = [0.72, 0.55];
+type Platform = 'android' | 'ios';
+
+const appScreens: { key: string; label: string; alt: string }[] = [
+  { key: 'home', label: 'Home', alt: 'patient home with InBody score, active programme and reminders' },
+  { key: 'trends', label: 'Trends', alt: 'weight, body-fat and BMI trend charts' },
+  { key: 'report', label: 'InBody report', alt: 'InBody report detail with body composition values' },
+  { key: 'track', label: 'Track', alt: 'daily tracking for water, nutrition and sleep' },
+  { key: 'programmes', label: 'Programmes', alt: 'assigned programmes with progress' },
+];
+
+const platformMeta: Record<Platform, { name: string; stack: string; w: number; h: number }> = {
+  android: { name: 'Android', stack: 'Kotlin · Jetpack Compose', w: 540, h: 1200 },
+  ios: { name: 'iOS', stack: 'Swift · SwiftUI', w: 540, h: 1174 },
+};
+
+function PhoneShot({ platform, screen }: { platform: Platform; screen: (typeof appScreens)[number] }) {
+  const m = platformMeta[platform];
   return (
-    <div className="mx-auto w-full max-w-[150px] rounded-[26px] border border-line bg-ground p-2" aria-hidden="true">
-      <div className="overflow-hidden rounded-[20px] border border-line bg-surface">
-        <div className="flex justify-center py-1.5">
-          <span className={platform === 'ios' ? 'h-3 w-14 rounded-full bg-ground' : 'h-2 w-2 rounded-full bg-ground'} />
-        </div>
-        <div className="space-y-2.5 px-3 pb-4">
-          <div className="h-2.5 w-20 rounded bg-raised" />
-          <div className="flex justify-center py-1">
-            <svg viewBox="0 0 80 80" className="h-auto w-full max-w-[80px]">
-              <circle cx="40" cy="40" r="32" fill="none" className="stroke-raised" strokeWidth="8" />
-              <circle cx="40" cy="40" r="32" fill="none" className="stroke-accent" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${ring[0] * 201} 201`} transform="rotate(-90 40 40)" />
-              <circle cx="40" cy="40" r="20" fill="none" className="stroke-raised" strokeWidth="6" />
-              <circle cx="40" cy="40" r="20" fill="none" className="stroke-ok" strokeWidth="6" strokeLinecap="round" strokeDasharray={`${ring[1] * 126} 126`} transform="rotate(-90 40 40)" />
-            </svg>
-          </div>
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="flex items-center gap-2 rounded-lg bg-raised/70 p-2">
-              <span className={`h-5 w-5 rounded-md ${i === 0 ? 'bg-accent/60' : 'bg-line'}`} />
-              <span className="h-2 flex-1 rounded bg-line" />
-            </div>
-          ))}
-          <div className="flex justify-around border-t border-line pt-2">
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i} className={`h-3 w-3 rounded ${i === 0 ? 'bg-accent' : 'bg-line'}`} />
-            ))}
-          </div>
-        </div>
+    <figure className="m-0">
+      <div className={`mx-auto w-full max-w-[220px] border border-line bg-ground p-1.5 ${platform === 'ios' ? 'rounded-[30px]' : 'rounded-[22px]'}`}>
+        <img
+          src={`./screenshots/poshan-${platform}-${screen.key}.webp`}
+          alt={`Poshan for Life ${m.name} app: ${screen.alt}`}
+          width={m.w}
+          height={m.h}
+          loading="lazy"
+          decoding="async"
+          className={`block h-auto w-full ${platform === 'ios' ? 'rounded-[24px]' : 'rounded-[16px]'}`}
+        />
       </div>
-    </div>
+      <Caption>{`${m.name} · ${m.stack}`}</Caption>
+    </figure>
   );
 }
 
-export function PhoneMockups() {
+/** Real screenshots of the native Android and iOS apps, rendered with fictional sample data. */
+export function PhoneScreenshots() {
+  const [i, setI] = useState(0);
+  const screen = appScreens[i];
   return (
-    <div className="grid grid-cols-2 gap-4">
-      <figure className="m-0">
-        <Phone platform="android" />
-        <Caption>Conceptual · Android (Kotlin, Compose)</Caption>
-      </figure>
-      <figure className="m-0">
-        <Phone platform="ios" />
-        <Caption>Conceptual · iOS (SwiftUI)</Caption>
-      </figure>
+    <div>
+      <div className="grid grid-cols-2 gap-4">
+        <PhoneShot platform="android" screen={screen} />
+        <PhoneShot platform="ios" screen={screen} />
+      </div>
+      <div className="mt-3 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Mobile app screenshots">
+        {appScreens.map((x, k) => (
+          <button
+            key={x.key}
+            type="button"
+            role="tab"
+            aria-selected={k === i}
+            onClick={() => setI(k)}
+            className={`rounded-full border px-3 py-1 text-xs transition-colors ${k === i ? 'border-accent bg-accent/10 text-accent' : 'border-line text-muted hover:text-ink'}`}
+          >
+            {x.label}
+          </button>
+        ))}
+      </div>
+      <Caption>Real native mobile apps · fictional sample data</Caption>
     </div>
   );
 }
