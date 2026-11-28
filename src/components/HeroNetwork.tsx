@@ -5,15 +5,16 @@ import { useReducedMotion } from 'framer-motion';
  * engineer works with. Packets travel along the connectors.
  */
 const satellites = [
-  { x: 110, y: 70, label: 'Payment APIs', sub: 'payouts · routing' },
+  { x: 130, y: 70, label: 'Payment APIs', sub: 'payouts · routing' },
   { x: 410, y: 70, label: 'Banking systems', sub: 'partner banks' },
-  { x: 470, y: 230, label: 'Cloud', sub: 'Azure · AWS' },
-  { x: 380, y: 375, label: 'Mobile apps', sub: 'Android · iOS' },
-  { x: 120, y: 375, label: 'Databases', sub: 'SQL Server · Postgres' },
-  { x: 50, y: 225, label: 'Web portals', sub: 'Angular' },
+  { x: 458, y: 225, label: 'Cloud', sub: 'Azure · AWS' },
+  { x: 410, y: 375, label: 'Mobile apps', sub: 'Android · iOS' },
+  { x: 130, y: 375, label: 'Databases', sub: 'SQL Server · Postgres' },
+  { x: 82, y: 225, label: 'Web portals', sub: 'Angular' },
 ];
 
-const core = { x: 260, y: 225 };
+// Satellite boxes are 132 wide; centres stay within 66 + margin of the 540-wide viewBox.
+const core = { x: 270, y: 225 };
 
 function curve(x: number, y: number) {
   const mx = (x + core.x) / 2;

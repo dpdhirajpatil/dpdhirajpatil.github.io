@@ -3,7 +3,8 @@ import { DiagramFrame, Edge, EdgeLabel, Node } from './primitives';
 /** Simplified conceptual cross-border payment flow (not Mastercard's internal architecture). */
 export function PaymentFlowDiagram() {
   const ys = 80;
-  const xs = [80, 255, 450, 645, 820];
+  const xs = [80, 262, 457, 645, 822];
+  const ws = [140, 184, 160, 140, 140];
   const labels: [string, string][] = [
     ['Sender', 'initiates transfer'],
     ['Remittance platform', 'validation · FX · routing'],
@@ -12,27 +13,28 @@ export function PaymentFlowDiagram() {
     ['Beneficiary', 'receives funds'],
   ];
   const payouts = ['Cash Pick-Up', 'Bank Deposit', 'Third-Party Bank Deposit', 'Mobile Wallet'];
+  const payoutXs = [157, 352, 547, 742];
   return (
     <DiagramFrame viewBox="0 0 900 250" label="Conceptual cross-border payment flow from sender to beneficiary" minWidth={720}>
       {xs.slice(0, -1).map((x, i) => (
-        <Edge key={x} d={`M ${x + 72} ${ys} L ${xs[i + 1] - 72} ${ys}`} />
+        <Edge key={x} d={`M ${x + ws[i] / 2} ${ys} L ${xs[i + 1] - ws[i + 1] / 2} ${ys}`} />
       ))}
       {labels.map(([l, s], i) => (
-        <Node key={l} x={xs[i]} y={ys} w={i === 1 || i === 2 ? 160 : 140} label={l} sub={s} tone={i === 1 ? 'accent' : 'default'} />
+        <Node key={l} x={xs[i]} y={ys} w={ws[i]} label={l} sub={s} tone={i === 1 ? 'accent' : 'default'} />
       ))}
       <Edge d={`M 645 106 L 645 150`} tone="indigo" />
       {payouts.map((p, i) => {
-        const x = 300 + i * 175;
+        const x = payoutXs[i];
         return (
           <g key={p}>
-            <rect x={x - 80} y={160} width={160} height={36} rx={8} className="fill-raised stroke-accent2/60" strokeWidth={1.2} />
+            <rect x={x - 90} y={160} width={180} height={36} rx={8} className="fill-raised stroke-accent2/60" strokeWidth={1.2} />
             <text x={x} y={183} textAnchor="middle" className="fill-ink font-mono" style={{ fontSize: 11 }}>
               {p}
             </text>
           </g>
         );
       })}
-      <path d="M 300 150 L 825 150" className="stroke-accent2/50" strokeWidth={1.2} fill="none" />
+      <path d="M 157 150 L 742 150" className="stroke-accent2/50" strokeWidth={1.2} fill="none" />
       <EdgeLabel x={450} y={232}>
         Simplified conceptual illustration — not an internal system design
       </EdgeLabel>
